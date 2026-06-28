@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #1e293b;
+  --surface: #ffffff;
+  --surface-border: #e2e8f0;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --radius: var(--radius);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Strict adherence to TZ: no #000000, deep gray instead */
+    --background: #121212; 
+    /* Strict adherence to TZ: no pure white, #E0E0E0 instead */
+    --foreground: #E0E0E0; 
+    --surface: #1e1e1e; /* Elevated surface for bento cards */
+    --surface-border: #333333;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.5; /* TZ requirement */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* TZ Requirement: max text width 66ch for readability */
+.text-optimal {
+  max-width: 66ch;
+}
+
+/* TZ Requirement: Bento Grid base */
+.bento-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-auto-flow: dense;
+}
+
+.bento-item {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-item:hover {
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .bento-item:hover {
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+  }
 }
